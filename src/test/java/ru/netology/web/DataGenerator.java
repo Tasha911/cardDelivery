@@ -12,12 +12,14 @@ public class DataGenerator {
     private DataGenerator() {
     }
 
-    //объявляем переменную date c использованием класс LocalDate, получаем текущую дату и прибавляем нужное кол-во дней
     public static String generateDate(int shift) {
+        // объявляем переменную date c использованием класс LocalDate, получаем текущую дату и прибавляем нужное кол-во дней
         return LocalDate.now().plusDays(shift).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
     }
 
+
     public static String generateCity() {
+        // объявляем переменную city с помощью Faker и класса Random
         String[] cities = new String[]{
                 "Абакан", "Анадырь", "Архангельск", "Астрахань", "Барнаул", "Белгород",
                 "Биробиджан", "Благовещенск", "Брянск", "Великий Новгород", "Владивосток", "Владикавказ", "Владимир",
@@ -32,9 +34,7 @@ public class DataGenerator {
                 "Ханты-Мансийск", "Чебоксары", "Челябинск", "Черкесск", "Чита", "Элиста", "Южно-Сахалинск", "Якутск",
                 "Ярославль"
         };
-
-        // объявляем переменную city с помощью Faker и класса Random,
-        // выбор случайного города из массива валидных городов)
+        // выбор случайного города из массива валидных городов
         return cities[new Random().nextInt(cities.length)];
     }
 
@@ -61,11 +61,10 @@ public class DataGenerator {
         private Registration() {
         }
 
-        // создание пользователя user с использованием методов generateCity(faker), generateName(faker), generatePhone(faker),
-        // создаем объект UserInfo, передавая сгенерированные данные в конструктор (благодаря @Value)
         public static UserInfo generateUser(String locale) {
+            // создаем пользователя user с использованием методов generateCity(faker), generateName(faker), generatePhone(faker),
+            // создаем объект UserInfo, передавая сгенерированные данные в конструктор (благодаря @Value)
             Faker faker = new Faker(new Locale(locale));
-
             return new UserInfo(
                     DataGenerator.generateCity(),
                     DataGenerator.generateName(faker),
